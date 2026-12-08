@@ -6,7 +6,7 @@ Code, results and figures for three empirical studies of whether the knowledge i
 2. **Logical subspaces:** do low-dimensional residual-stream subspaces that carry logical-validity judgments in Qwen3-8B line up with individual MLP neurons?
 3. **Weight-space robustness:** can an external LLM read raw CNN weights and propose edits that improve adversarial robustness, and does reading the weights actually help?
 
-This is a condensed repository. The three studies were developed in three separate research repositories. This repo collects only the code, configurations, results and figures behind the final report, so all three studies have a single, consistent layout. Exploratory branches, debugging scripts and intermediate artifacts from the original repositories are not included.
+**This is a condensed repository. The three studies were developed in three separate research repositories.** This repo collects only the code, configurations, results and figures behind the final report, so all three studies have a single, consistent layout. Exploratory branches, debugging scripts and intermediate artifacts from the original repositories are not included.
 
 ## Key findings
 
