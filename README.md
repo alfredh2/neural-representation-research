@@ -43,7 +43,7 @@ soft_prompt_verbalization/   Study I. Library modules at top level; run/ holds e
 logical_subspaces/           Study II. config.yaml, library modules, run/ entry points
 weight_space_robustness/     Study III. configs/, library modules, run/ entry points
 results/                     one JSON per study: every number in the report, with the source file of each
-figures/                     the six report figures (PNG)
+figures/                     the six report figures (PDF + PNG)
 scripts/
   reproduce_results.py       runs the experiments, the summarizers and the figure script
   generate_figures.py        draws figures/ from results/ only
