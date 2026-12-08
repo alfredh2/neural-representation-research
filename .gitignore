@@ -1,0 +1,11 @@
+runs/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.ipynb_checkpoints/
+.env
+*.pt
+*.pth
+*.safetensors
+*.npz
+*.jsonl.gz

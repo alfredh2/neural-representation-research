@@ -1,0 +1,19 @@
+eps_sweep: [0.0, 0.025, 0.05, 0.10, 0.15, 0.20]   # raw [0,1] pixel scale, L-inf
+seed: 1234               # attack RNG seed (random starts) -> matched comparisons
+rel_step: 2.5            # PGD step = rel_step * eps / steps
+tiers:
+  dev:      {steps: 10,  restarts: 1, losses: [ce],         eps: [0.025, 0.05, 0.10]}  # LLM feedback
+  standard: {steps: 20,  restarts: 2, losses: [ce]}                                     # validation / reporting
+  strong:   {steps: 100, restarts: 5, losses: [ce, margin]}                             # final / anti-masking
+min_eps:                 # attack-based estimate (an UPPER bound on true eps*, NOT certified)
+  eps_max: 0.5
+  iters: 10
+  steps: 20
+  restarts: 1
+  n: 1000
+selection:               # documented validation objective for candidate selection
+  eps: 0.05
+  tier: standard
+  max_clean_drop: 0.02   # absolute accuracy; max robust acc s.t. clean >= base - 0.02
+masking:
+  tolerance: 0.02        # strong-vs-standard gap (abs) that triggers a flag

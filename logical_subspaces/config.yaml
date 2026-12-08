@@ -1,0 +1,45 @@
+model:
+  name: Qwen/Qwen3-8B
+  revision: null            # resolved and logged at load time
+  dtype: bfloat16
+  enable_thinking: false    # non-thinking mode via the chat template
+  gradient_checkpointing: false
+hardware:
+  device: cuda
+  micro_batch_size: 8       # prompts per forward/backward; grad accumulation = batch_size / micro_batch_size
+  eval_batch_size: 32
+  cache_dir: cache          # relative to runs/logical_subspaces
+  results_root: results
+seed: 0
+run_name: mvs_rank2_seed0
+data:
+  n_eval: 256               # items per evaluation split
+  n_val_contents: 4
+  n_test_contents: 8
+  nonwords_in_optimization: false
+controls:
+  n: 128
+  mmlu_subjects: [high_school_biology, world_religions, college_chemistry, us_foreign_policy]
+  mmlu_per_subject: 32
+  lm_kl_passages: 64
+mvs:
+  residual_index: 23        # HF hidden_states[23] = output of 0-based decoder layer 22
+  rank: 2
+  init: onmanifold
+  init_m: 2048
+reference:                  # neutral corpus for mu and the init covariance
+  dataset: Salesforce/wikitext
+  config: wikitext-2-raw-v1
+  split: train
+  max_tokens: 1000000
+  window: 256
+  batch_size: 16
+train:
+  steps: 1600
+  batch_size: 16
+  lr: 0.01                  # cosine to lr / final_lr_div
+  final_lr_div: 20
+  weight_decay: 0.0
+  grad_clip: null
+  eval_every: 200
+  ckpt_every: 200

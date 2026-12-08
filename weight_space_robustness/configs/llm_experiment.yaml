@@ -1,0 +1,33 @@
+llm:
+  model: gpt-6-astra           # never silently substituted
+  base_url: https://api.openai.com/v1   # pinned; OPENAI_BASE_URL in the environment is ignored
+  reasoning_effort: medium     # astra supports low|medium|high|xhigh|max (not none)
+  max_output_tokens: 16000     # per call, incl. reasoning (docs suggest >=25k when experimenting; raise if incomplete)
+  store: true                  # use previous_response_id (server keeps reasoning items)
+  max_retries: 3
+  backoff_seconds: [2, 8, 30]
+  max_turns: 20                # max model calls per session
+pricing_usd_per_1m:            # configurable; verify against the pricing page
+  input: 10.0
+  cached_input: 1.0
+  output: 50.0
+budget:
+  max_session_usd: 3.0
+  global_cap_usd: 20.0         # persistent ledger across all runs
+  expected_output_tokens: 6000 # used in the pre-call spend check (see README)
+  max_weight_floats: 8000      # total weight values the LLM may retrieve per session
+  max_tool_output_chars: 12000
+  max_evals: 4                 # candidate evaluation calls (feedback mode)
+  max_inspect_failures: 3
+patch_limits:
+  max_ops: 24
+  max_values_per_op: 2048
+  max_abs_delta: 0.5
+  max_rel_l2_per_tensor: 0.5   # ||delta|| / ||W_original|| per tensor (cumulative vs original)
+  max_changed_fraction: 0.25
+  scale_range: [0.0, 2.0]
+  max_rank: 4
+failure_inspection:
+  eps: 0.05
+  n_examples: 8
+  top_channels: 6

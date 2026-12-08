@@ -1,0 +1,15 @@
+data:
+  root: data
+  split_seed: 0            # fixed -> identical splits for every run
+  n_dev: 3000              # LLM feedback / failure inspection
+  n_val: 5000              # candidate selection (never shown to the LLM)
+  # train = remaining 60000-n_dev-n_val ; test = official 10k (final, untouched)
+model:
+  channels: [16, 32, 32]
+  pool_out: 3              # adaptive avg-pool before the classifier head
+train:
+  epochs: 15
+  batch_size: 128
+  lr: 0.002
+  weight_decay: 0.0001
+  seeds: [0, 1, 2]
